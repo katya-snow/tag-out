@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tag Out</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #14101d; color: #f2ecff; font-family: system-ui, sans-serif; overflow: hidden; }
+  #wrap { height: 100%; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
+  canvas { width: 100%; height: 100%; display: block; background: #241b38; border-radius: 8px; touch-action: none; }
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(16,12,28,.82); border-radius: 8px; text-align: center; padding: 20px; }
+  .overlay h1 { font-size: clamp(34px, 7vw, 72px); letter-spacing: 2px; color: #ffb347; text-shadow: 0 4px 0 #7a3b12; }
+  .overlay h2 { font-size: clamp(22px, 4vw, 40px); color: #ffb347; }
+  .overlay p { max-width: 640px; line-height: 1.45; color: #d9d0f2; font-size: clamp(13px, 1.8vw, 17px); }
+  button { font: inherit; font-weight: 700; background: #ffb347; color: #2a1602; border: 0; border-radius: 10px; padding: 12px 26px; cursor: pointer; font-size: clamp(15px,2vw,19px); }
+  button:hover { background: #ffc06e; }
+  .hidden { display: none !important; }
+  #cards { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .card { width: 190px; min-height: 150px; background: #2e2450; border: 2px solid #6b5aa8; border-radius: 12px; padding: 14px; cursor: pointer; text-align: left; color: #f2ecff; }
+  .card:hover { border-color: #ffb347; transform: translateY(-3px); }
+  .card b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .card span { color: #ffb347; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .card p { font-size: 14px; margin-top: 8px; }
+  #touch { position: absolute; inset: 0; pointer-events: none; }
+  .tbtn { position: absolute; pointer-events: auto; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,179,71,.25); border: 2px solid rgba(255,179,71,.7); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; touch-action: none; }
+  #stick { left: 18px; bottom: 18px; width: 110px; height: 110px; }
+  #abilityBtn { right: 18px; bottom: 96px; }
+  #portraits { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; pointer-events: auto; }
+  .portrait { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #fff3; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #14101d; user-select: none; touch-action: none; }
+  @media (hover:hover) and (pointer:fine) { #touch { display: none; } }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="title" class="overlay">
+    <h1>TAG OUT</h1>
+    <p>One hero on the field. Two on the bench, healing. Tag in the right hero at the right moment — every tag-in fires an Entry Move, and chaining tags builds your Chain bonus. Clear 15 waves of bot squads.</p>
+    <p><b>Brick</b> (orange, tank) · <b>Wisp</b> (pale yellow, ranged) · <b>Mags</b> (teal, control)<br>
+    WASD move · mouse aim · hold click to attack · right-click/Space ability · 1/2/3 or Q/E tag · Esc pause · M mute</p>
+    <button id="startBtn">Start run</button>
+    <p id="bestLine"></p>
+  </div>
+
+  <div id="upgrade" class="overlay hidden">
+    <h2 id="upgradeTitle">Wave cleared — pick an upgrade</h2>
+    <div id="cards"></div>
+    <p>Click a card, or press 1 / 2 / 3.</p>
+  </div>
+
+  <div id="results" class="overlay hidden">
+    <h2 id="resultsTitle"></h2>
+    <p id="resultsBody"></p>
+    <button id="againBtn">Play again</button>
+  </div>
+
+  <div id="paused" class="overlay hidden">
+    <h2>Paused</h2>
+    <button id="resumeBtn">Resume</button>
+  </div>
+
+  <div id="touch">
+    <div id="stick" class="tbtn">MOVE</div>
+    <div id="abilityBtn" class="tbtn">ABILITY</div>
+    <div id="portraits"></div>
+  </div>
+</div></div>
+<script src="game.js"></script>
+</body>
+</html>
